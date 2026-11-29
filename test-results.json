@@ -1,0 +1,72 @@
+{
+  "build": "2.0.0-playtest",
+  "total": 16,
+  "passed": 16,
+  "transitions": 7230,
+  "results": [
+    {
+      "name": "Day 1 initial state and separate packs",
+      "ok": true
+    },
+    {
+      "name": "Day 62 chapter fixture contains equipment",
+      "ok": true
+    },
+    {
+      "name": "Same seed and choices replay identically",
+      "ok": true
+    },
+    {
+      "name": "Transition does not mutate original state",
+      "ok": true
+    },
+    {
+      "name": "Stale, invalid and duplicate revisions do not advance",
+      "ok": true
+    },
+    {
+      "name": "Pantry can only be emptied once",
+      "ok": true
+    },
+    {
+      "name": "Separate pack capacity and globally unique IDs",
+      "ok": true
+    },
+    {
+      "name": "Dog portions consumed independently",
+      "ok": true
+    },
+    {
+      "name": "Lost dog cannot consume food remotely",
+      "ok": true
+    },
+    {
+      "name": "Rain exposure tracks each adult separately",
+      "ok": true
+    },
+    {
+      "name": "Bleeding persists and dead player cannot act",
+      "ok": true
+    },
+    {
+      "name": "Dressing and trust consequences at the gate",
+      "ok": true
+    },
+    {
+      "name": "Refusing help closes encounter and changes trust",
+      "ok": true
+    },
+    {
+      "name": "Farm cache cannot respawn",
+      "ok": true
+    },
+    {
+      "name": "JSON save round trip and legacy migration",
+      "ok": true
+    },
+    {
+      "name": "Seeded random campaigns preserve invariants",
+      "ok": true
+    }
+  ]
+}

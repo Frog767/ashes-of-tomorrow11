@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101612" />
+  <meta name="description" content="Ashes of Tomorrow — a choice-driven, grounded survival game." />
+  <title>Ashes of Tomorrow — Survival Game</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="tests.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="background-glow" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>ASHES <span class="brand-soft">OF TOMORROW</span></span></div>
+      <div class="top-actions">
+        <span id="saveStatus" class="save-status">OFFLINE SINGLE-PLAYER</span>
+        <button id="playtestButton" class="ghost small" type="button">PLAYTEST &amp; REPORT</button>
+        <button id="menuButton" class="ghost small hidden" type="button">MAIN MENU</button>
+      </div>
+    </header>
+
+    <section id="startScreen" class="start-screen">
+      <div class="start-art" aria-hidden="true"><div class="ridge r1"></div><div class="ridge r2"></div><div class="cottage"><span class="roof"></span><span class="house"></span><span class="door"></span><span class="window"></span></div><div class="rain"></div></div>
+      <div class="start-copy">
+        <span class="eyebrow">A GROUNDED SURVIVAL STORY</span>
+        <h1>THE WORLD DIDN'T END.<br /><em>IT JUST STOPPED HELPING.</em></h1>
+        <p>Every choice takes time. Supplies have weight. Injuries persist. Kirsty remembers your decisions. Bella and Ziggy depend on you.</p>
+        <div class="start-buttons">
+          <button id="continueButton" type="button" class="primary hidden">CONTINUE SAVED GAME <span aria-hidden="true">→</span></button>
+          <button id="day62Button" type="button" class="primary">DAY 62 — TEST THE GATE ENCOUNTER <span aria-hidden="true">→</span></button>
+          <button id="day1Button" type="button" class="secondary">START FROM THE BEGINNING — DAY 1</button>
+        </div>
+        <p class="micro">A playable prototype. Progress saves automatically in this browser.</p>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden" aria-live="polite">
+      <div class="game-layout">
+        <div class="main-column">
+          <div id="sceneVisual" class="scene-visual rain-scene">
+            <div class="visual-shade"></div><div class="scene-rain" aria-hidden="true"></div>
+            <div class="visual-foreground"><div class="scene-tag" id="sceneLocation">HERVEY RANGE · QUEENSLAND</div><span class="visual-index" id="visualDay">DAY 62</span></div>
+          </div>
+          <article class="story-panel">
+            <div class="story-meta"><span id="sceneEyebrow" class="eyebrow">SURVIVAL JOURNAL</span><span id="sceneTimestamp" class="timestamp"></span></div>
+            <h2 id="sceneTitle"></h2>
+            <div id="sceneBody" class="story-body"></div>
+            <p id="resultText" class="result-text hidden"></p>
+            <div class="choice-heading"><span>YOUR NEXT MOVE</span><span class="key-hint">PRESS 1, 2 OR 3</span></div>
+            <div id="choices" class="choices"></div>
+          </article>
+        </div>
+
+        <aside class="sidebar" aria-label="Survival status">
+          <section class="status-card"><div class="section-heading"><h3>STATUS OVERVIEW</h3><span class="live-dot"></span></div>
+            <div class="stat-top"><div><span class="stat-label">LOCATION</span><strong id="hudLocation"></strong></div><div><span class="stat-label">WEATHER</span><strong id="hudWeather"></strong></div></div>
+            <div class="stat-top"><div><span class="stat-label">TIMELINE</span><strong id="hudDay"></strong></div><div><span class="stat-label">LOCAL TIME</span><strong id="hudTime"></strong></div></div>
+            <div class="subdivider"></div>
+            <div class="person"><div class="person-line"><strong>LAYKEN</strong><span id="laykenHP" class="hp-label"></span></div><div class="meter"><div id="laykenBar" class="meter-fill"></div></div><span id="laykenTrauma" class="subtext"></span></div>
+            <div class="person"><div class="person-line"><strong>KIRSTY</strong><span id="kirstyHP" class="hp-label"></span></div><div class="meter"><div id="kirstyBar" class="meter-fill"></div></div><span id="kirstyTrauma" class="subtext"></span><div class="trust-row"><span id="trustStatus"></span><span id="trustValue"></span></div></div>
+            <div class="subdivider"></div>
+            <span class="stat-label">ACTIVE ENCOUNTER</span><strong class="encounter" id="hudEncounter"></strong>
+            <div class="dog" id="ziggyStatus"></div><div class="dog" id="bellaStatus"></div>
+          </section>
+          <section class="status-card"><div class="section-heading"><h3>INVENTORY</h3><span class="micro">WEIGHT MATTERS</span></div><div id="inventories"></div></section>
+          <section class="status-card journal-card"><div class="section-heading"><h3>RECENT DECISIONS</h3></div><ol id="journal"></ol></section>
+          <div class="side-footer">AUTOSAVED LOCALLY <span aria-hidden="true">✳</span> NO ACCOUNT REQUIRED</div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="footer"><span>ASHES OF TOMORROW · PLAYTEST BUILD 2.0</span><span>FICTIONAL SURVIVAL SIMULATION</span></footer>
+  </main>
+  <dialog id="menuDialog" class="menu-dialog">
+    <form method="dialog" class="modal-inner"><span class="eyebrow">PAUSE</span><h2>GAME MENU</h2><p>Your progress is automatically saved after each decision.</p><button value="resume" class="primary">RESUME GAME</button><button id="menuDay62" type="button" class="secondary">RESTART AT DAY 62</button><button id="menuDay1" type="button" class="secondary">RESTART AT DAY 1</button><button id="menuToTitle" type="button" class="ghost">RETURN TO TITLE</button><p class="micro warning">Restarting overwrites your current save.</p></form>
+  </dialog>
+  <dialog id="playtestDialog" class="menu-dialog">
+    <div class="modal-inner"><span class="eyebrow">DEVELOPER TOOLS</span><h2>PLAYTEST REPORT</h2>
+    <p>Run repeatable simulation checks without changing your current campaign. Export the results, full decision log, current save and any browser errors to send back for debugging.</p>
+    <button id="runTestsButton" class="primary" type="button">RUN AUTOMATED TESTS</button>
+    <pre id="testOutput" style="white-space:pre-wrap;max-height:240px;overflow:auto;font-size:12px">Tests have not been run.</pre>
+    <label for="feedback">Your feedback (optional)</label><textarea id="feedback" rows="5" placeholder="What felt wrong? What choice did you make? What should happen instead?"></textarea>
+    <button id="exportButton" class="secondary" type="button">DOWNLOAD PLAYTEST REPORT (.JSON)</button>
+    <form method="dialog"><button class="ghost" value="close">CLOSE</button></form></div>
+  </dialog>
+</body>
+</html>
